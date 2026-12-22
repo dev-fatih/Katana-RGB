@@ -1,17 +1,21 @@
 # Katana RGB
 
-An ultra-lightweight, native Windows RGB keyboard controller for **MSI Katana** (and compatible **MS-1565** 4-zone RGB) laptops — built as a clean, zero-overhead replacement for **MSI Center Mystic Light**.
+An ultra-lightweight, native Windows **MSI Center Mystic Light alternative** for **MSI Katana** (and compatible **MS-1565** 4-zone RGB) laptops — featuring a **near 1:1 familiar Mystic Light interface** with **zero background services, zero crashes, and zero performance overhead**.
+
+![Katana RGB Interface](docs/screenshot.png)
+
+> Designed to feel immediately familiar if you are coming from MSI Center Mystic Light — same profiles, same 6 lighting effects, same clean dark aesthetic, plus an interactive live 4-zone preview and brightness slider — without `LEDKeeper2.exe` eating your CPU or RAM.
 
 ---
 
 ## Why I Built This
 
 MSI Center's **Mystic Light** module (`LEDKeeper2.exe`, `Mystic_Light_Service`, `LightKeeperService`) is notorious on MSI laptops for:
-- Continuously waking CPU cores in the background (hurting idle temperatures and battery life),
+- Continuously waking CPU cores in the background (`LEDKeeper2` high CPU / idle temperature and battery drain),
 - Consuming **~100–340 MB of RAM** along with MSI Center background processes just to keep keyboard lights configured,
 - Crashing unexpectedly (`KERNELBASE.dll` / `0xe0434352`) and causing micro-stutters in games.
 
-**Katana RGB** solves this completely by talking directly to the keyboard's USB HID controller (`VID_1462 & PID_1601`) and writing your lighting configuration straight into the keyboard's **onboard flash memory (`0xA0`)**.
+**Katana RGB** lets you control your MSI Katana keyboard RGB **without MSI Center** by talking directly to the keyboard's USB HID controller (`VID_1462 & PID_1601`) and writing your lighting configuration straight into the keyboard's **onboard flash memory (`0xA0`)**.
 
 - **0 MB RAM & 0% CPU when closed** — no background services, no tray bloat, no startup apps.
 - **Persists across reboots** — once you click **Apply**, the keyboard remembers your lighting on its own.
@@ -56,6 +60,8 @@ Get-PnpDevice -Class HIDClass -Status OK | Where-Object { $_.InstanceId -match '
 ```
 
 If a device appears, **Katana RGB** is 100% compatible with your laptop!
+
+*Tested Katana RGB on another MSI laptop model? Feel free to [open an Issue](https://github.com/dev-fatih/Katana-RGB/issues) and share your model so it can be added to the confirmed compatibility list.*
 
 ---
 
