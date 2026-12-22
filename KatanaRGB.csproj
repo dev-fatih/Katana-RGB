@@ -9,9 +9,9 @@
     <AssemblyName>KatanaRGB</AssemblyName>
     <RootNamespace>KatanaRGB</RootNamespace>
     <Version>1.0.0</Version>
-    <Authors>fatihgunes0101</Authors>
+    <Authors>dev-fatih</Authors>
     <Description>Ultra-lightweight, zero-background-service RGB keyboard controller for MSI Katana &amp; MS-1565 laptops (VID 1462 / PID 1601).</Description>
-    <RepositoryUrl>https://github.com/fatihgunes0101/Katana-RGB</RepositoryUrl>
+    <RepositoryUrl>https://github.com/dev-fatih/Katana-RGB</RepositoryUrl>
   </PropertyGroup>
 
 </Project>

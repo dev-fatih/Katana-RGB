@@ -62,7 +62,7 @@ If a device appears, **Katana RGB** is 100% compatible with your laptop!
 ## Recommended Setup
 
 1. Uninstall the **Mystic Light** feature module inside **MSI Center → Feature Sets** (so `LEDKeeper2.exe` stops overriding your keyboard lighting and wasting CPU/RAM).
-2. Download the latest release from the [Releases](https://github.com/fatihgunes0101/Katana-RGB/releases) page (or build from source below).
+2. Download the latest release from the [Releases](https://github.com/dev-fatih/Katana-RGB/releases) page (or build from source below).
 3. Launch `KatanaRGB.exe`, pick your effect/colors, click **Apply**, and close the app. Your keyboard lighting is now stored in hardware flash with **zero background resource usage**.
 
 ---
@@ -75,7 +75,7 @@ If a device appears, **Katana RGB** is 100% compatible with your laptop!
 
 ### Build Commands
 ```powershell
-git clone https://github.com/fatihgunes0101/Katana-RGB.git
+git clone https://github.com/dev-fatih/Katana-RGB.git
 cd Katana-RGB
 dotnet build -c Release
 ```
