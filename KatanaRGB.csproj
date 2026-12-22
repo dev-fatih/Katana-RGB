@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>KatanaRGB</AssemblyName>
+    <RootNamespace>KatanaRGB</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>fatihgunes0101</Authors>
+    <Description>Ultra-lightweight, zero-background-service RGB keyboard controller for MSI Katana &amp; MS-1565 laptops (VID 1462 / PID 1601).</Description>
+    <RepositoryUrl>https://github.com/fatihgunes0101/Katana-RGB</RepositoryUrl>
+  </PropertyGroup>
+
+</Project>
