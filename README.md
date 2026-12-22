@@ -19,8 +19,8 @@ Grab the latest prebuilt binary from the [**Releases**](https://github.com/dev-f
 
 | Package | Size | Requirement | Best For |
 |---|---|---|---|
-| [**`KatanaRGB-v1.0.0-win-x64-standalone.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-v1.0.0-win-x64-standalone.zip) *(Recommended)* | ~56 MB | None (single `.exe`) | Most users — unzip and run immediately, no .NET install needed |
-| [**`KatanaRGB-v1.0.0-win-x64.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-v1.0.0-win-x64.zip) *(Lightweight)* | ~102 KB | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | Users who already have .NET 10 installed |
+| [**`KatanaRGB-win-x64-standalone.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64-standalone.zip) *(Recommended)* | ~56 MB | None (single `.exe`) | Most users — unzip and run immediately, no .NET install needed |
+| [**`KatanaRGB-win-x64.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64.zip) *(Lightweight)* | ~102 KB | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | Users who already have .NET 10 installed |
 
 > **Windows SmartScreen Note:** Because this is an unsigned open-source binary, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway**, verify the **SHA256 checksum** listed on the Release page, or build directly from source below.
 
@@ -54,7 +54,7 @@ MSI Center's **Mystic Light** module (`LEDKeeper2.exe`, `Mystic_Light_Service`, 
   - `Off` — completely disables keyboard backlighting
 - **Color Settings:** Rainbow mode or 4 customizable color swatches with built-in RGB / HEX color picker & quick presets
 - **Interactive 4-Zone Live Preview Bar** — click any zone directly to pick its color
-- **Light Speed:** `Slow` (8s) · `Medium` (5s) · `Fast` (2s)
+- **Light Speed:** `Slow` · `Medium` · `Fast` (auto-calibrated per mode and color count so Breath, Color Cycle, and Wave all animate smoothly)
 - **Wave Direction:** Left (`<`) or Right (`>`)
 - **Brightness Control:** `10% – 100%`
 - **Onboard Flash Persistence Toggle:** Save directly to the keyboard microcontroller (`0xA0`)

@@ -160,25 +160,19 @@ public sealed class Msi1565HidController
             throw new InvalidOperationException($"Failed to open keyboard HID device (Win32 error: {Marshal.GetLastWin32Error()}).");
 
         double brightness = Math.Clamp(profile.Brightness / 100.0, 0.0, 1.0);
-        ushort speedValue = profile.Speed switch
-        {
-            LightSpeed.Slow => 800,   // 8.0s
-            LightSpeed.Medium => 500, // 5.0s (matches MSI Mystic Light default 0x01F4)
-            LightSpeed.Fast => 200,   // 2.0s
-            _ => 500
-        };
 
         switch (profile.Mode)
         {
             case LightingMode.Off:
                 SelectZones(handle, ZoneAll);
-                SendEffect(handle, 0x00, [new RgbColor(0, 0, 0)], speedValue, profile.Direction);
+                SendEffect(handle, 0x00, [new RgbColor(0, 0, 0)], 600, profile.Direction);
                 break;
 
             case LightingMode.Steady:
                 SelectZones(handle, ZoneAll);
                 var steadyColor = RgbColor.FromHex(profile.SteadyColorHex).Scale(brightness);
-                SendEffect(handle, 0x01, [steadyColor], speedValue, profile.Direction);
+                // MSI Mystic Light sends 2 identical keyframes (0 and 100) with speed 600 for Steady
+                SendEffect(handle, 0x01, [steadyColor, steadyColor], 600, profile.Direction);
                 break;
 
             case LightingMode.Customize:
@@ -187,7 +181,7 @@ public sealed class Msi1565HidController
                 {
                     var zColor = RgbColor.FromHex(profile.ZoneColorsHex[i]).Scale(brightness);
                     SelectZones(handle, zoneMasks[i]);
-                    SendEffect(handle, 0x01, [zColor], speedValue, profile.Direction);
+                    SendEffect(handle, 0x01, [zColor, zColor], 600, profile.Direction);
                 }
                 break;
 
@@ -196,6 +190,7 @@ public sealed class Msi1565HidController
             case LightingMode.Wave:
                 SelectZones(handle, ZoneAll);
                 var colors = BuildAnimationPalette(profile, brightness);
+                ushort speedValue = ComputeCycleDurationCs(profile.Mode, profile.Speed, colors.Count);
                 byte hwMode = (byte)profile.Mode; // 2=Breath, 3=ColorCycle, 4=Wave
                 SendEffect(handle, hwMode, colors, speedValue, profile.Direction);
                 break;
@@ -205,6 +200,47 @@ public sealed class Msi1565HidController
         {
             SendPacket(handle, PacketSaveFlash, []);
         }
+    }
+
+    /// <summary>
+    /// Computes the MS-1565 animation cycle duration in centiseconds (seconds * 100).
+    /// On MS-1565 hardware, this register sets the duration of the ENTIRE keyframe cycle (0..100),
+    /// so Breath and Color Cycle scale with the number of color transitions for consistent feel.
+    /// </summary>
+    private static ushort ComputeCycleDurationCs(LightingMode mode, LightSpeed speed, int keyframeCount)
+    {
+        int segments = Math.Max(1, keyframeCount - 1);
+        double totalSeconds = mode switch
+        {
+            // Natural per-breath fade-in/out duration multiplied by number of color pulses
+            LightingMode.Breath => segments * (speed switch
+            {
+                LightSpeed.Slow => 4.5,
+                LightSpeed.Medium => 2.5,
+                LightSpeed.Fast => 1.2,
+                _ => 2.5
+            }),
+            // Smooth per-color transition duration
+            LightingMode.ColorCycle => segments * (speed switch
+            {
+                LightSpeed.Slow => 3.5,
+                LightSpeed.Medium => 1.8,
+                LightSpeed.Fast => 0.8,
+                _ => 1.8
+            }),
+            // Full keyboard wave sweep (Medium 5.0s = 0x01F4 matches official MSI Mystic Light)
+            LightingMode.Wave => speed switch
+            {
+                LightSpeed.Slow => 10.0,
+                LightSpeed.Medium => 5.0,
+                LightSpeed.Fast => 2.5,
+                _ => 5.0
+            },
+            _ => 6.0
+        };
+
+        int cs = (int)Math.Round(totalSeconds * 100.0);
+        return (ushort)Math.Clamp(cs, 100, 30000);
     }
 
     private static List<RgbColor> BuildAnimationPalette(KeyboardProfile profile, double brightness)
@@ -217,10 +253,15 @@ public sealed class Msi1565HidController
         }
         else
         {
+            // Deduplicate consecutive identical colors so single-color breathing/cycling stays clean
             for (int i = 0; i < 4; i++)
-                list.Add(RgbColor.FromHex(profile.ZoneColorsHex[i]).Scale(brightness));
+            {
+                var scaled = RgbColor.FromHex(profile.ZoneColorsHex[i]).Scale(brightness);
+                if (list.Count == 0 || list[^1] != scaled)
+                    list.Add(scaled);
+            }
 
-            // Loop back to first color for seamless Wave/Cycle/Breath transitions
+            // Loop back to first color for seamless transitions (at least 2 keyframes: 0 and 100)
             list.Add(list[0]);
         }
         return list;

@@ -71,11 +71,13 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Padding" Value="4,4"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <ContentPresenter/>
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -312,9 +314,9 @@
                             <!-- Mode: Rainbow + 4-Color Row (for Breath / ColorCycle / Wave) -->
                             <StackPanel x:Name="AnimatedColorRow" Orientation="Horizontal" VerticalAlignment="Center">
                                 <!-- Rainbow Option -->
-                                <Button Style="{StaticResource CheckOptionButton}" Click="RainbowSelect_Click" Margin="0,0,26,0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border x:Name="ChkRainbow" Width="18" Height="18" CornerRadius="3" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,10,0">
+                                <Button Style="{StaticResource CheckOptionButton}" Click="RainbowSelect_Click" Margin="0,0,22,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                                        <Border x:Name="ChkRainbow" Width="18" Height="18" CornerRadius="3" Background="#1D222E" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,10,0">
                                             <Rectangle x:Name="ChkRainbowDot" Width="8" Height="8" RadiusX="1.5" RadiusY="1.5" Fill="#E5253F"/>
                                         </Border>
                                         <Ellipse Width="26" Height="26" ToolTip="Rainbow">
@@ -332,8 +334,8 @@
                                 </Button>
 
                                 <!-- Custom 4-Color Option -->
-                                <Button Style="{StaticResource CheckOptionButton}" Click="CustomColorsSelect_Click" Margin="0,0,10,0">
-                                    <Border x:Name="ChkCustomColors" Width="18" Height="18" CornerRadius="3" BorderBrush="#4C566A" BorderThickness="1.3">
+                                <Button Style="{StaticResource CheckOptionButton}" Click="CustomColorsSelect_Click" Margin="0,0,6,0">
+                                    <Border x:Name="ChkCustomColors" Width="18" Height="18" CornerRadius="3" Background="#1D222E" BorderBrush="#4C566A" BorderThickness="1.3">
                                         <Rectangle x:Name="ChkCustomColorsDot" Width="8" Height="8" RadiusX="1.5" RadiusY="1.5" Fill="#E5253F" Visibility="Collapsed"/>
                                     </Border>
                                 </Button>
@@ -411,20 +413,20 @@
 
                         <!-- Light Speed -->
                         <StackPanel x:Name="SpeedPanel" Margin="0,0,0,22">
-                            <TextBlock Text="Light Speed" FontSize="13.5" FontWeight="SemiBold" Foreground="#E2E7F0" Margin="0,0,0,12"/>
+                            <TextBlock Text="Light Speed" FontSize="13.5" FontWeight="SemiBold" Foreground="#E2E7F0" Margin="0,0,0,10"/>
                             <StackPanel Orientation="Horizontal">
-                                <Button Style="{StaticResource CheckOptionButton}" Click="SpeedButton_Click" Tag="Slow" Margin="0,0,34,0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border x:Name="ChkSlow" Width="18" Height="18" CornerRadius="3" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
+                                <Button Style="{StaticResource CheckOptionButton}" Click="SpeedButton_Click" Tag="Slow" Margin="0,0,26,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                                        <Border x:Name="ChkSlow" Width="18" Height="18" CornerRadius="3" Background="#1D222E" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
                                             <Rectangle x:Name="ChkSlowDot" Width="8" Height="8" RadiusX="1.5" RadiusY="1.5" Fill="#E5253F" Visibility="Collapsed"/>
                                         </Border>
                                         <TextBlock x:Name="TxtSlow" Text="Slow" FontSize="13" Foreground="#8E98AD"/>
                                     </StackPanel>
                                 </Button>
 
-                                <Button Style="{StaticResource CheckOptionButton}" Click="SpeedButton_Click" Tag="Medium" Margin="0,0,34,0">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border x:Name="ChkMedium" Width="18" Height="18" CornerRadius="3" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
+                                <Button Style="{StaticResource CheckOptionButton}" Click="SpeedButton_Click" Tag="Medium" Margin="0,0,26,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                                        <Border x:Name="ChkMedium" Width="18" Height="18" CornerRadius="3" Background="#1D222E" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
                                             <Rectangle x:Name="ChkMediumDot" Width="8" Height="8" RadiusX="1.5" RadiusY="1.5" Fill="#E5253F"/>
                                         </Border>
                                         <TextBlock x:Name="TxtMedium" Text="Medium" FontSize="13" Foreground="#F1F4F9"/>
@@ -432,8 +434,8 @@
                                 </Button>
 
                                 <Button Style="{StaticResource CheckOptionButton}" Click="SpeedButton_Click" Tag="Fast">
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border x:Name="ChkFast" Width="18" Height="18" CornerRadius="3" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Background="Transparent">
+                                        <Border x:Name="ChkFast" Width="18" Height="18" CornerRadius="3" Background="#1D222E" BorderBrush="#4C566A" BorderThickness="1.3" Margin="0,0,9,0">
                                             <Rectangle x:Name="ChkFastDot" Width="8" Height="8" RadiusX="1.5" RadiusY="1.5" Fill="#E5253F" Visibility="Collapsed"/>
                                         </Border>
                                         <TextBlock x:Name="TxtFast" Text="Fast" FontSize="13" Foreground="#8E98AD"/>
