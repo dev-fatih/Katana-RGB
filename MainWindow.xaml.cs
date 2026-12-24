@@ -14,21 +14,25 @@ public partial class MainWindow : Window
     private KeyboardProfile _editingProfile;
     private bool _updatingUi;
 
+    // Fiery Orange Dragon gradient for active effect cards
     private static readonly Brush ActiveBorderBrush = new LinearGradientBrush(
-        Color.FromRgb(229, 37, 63),
-        Color.FromRgb(120, 75, 255),
+        Color.FromRgb(255, 82, 16),
+        Color.FromRgb(255, 178, 56),
         new Point(0, 1),
         new Point(1, 0));
 
     private static readonly SolidColorBrush InactiveBorderBrush = new(Color.FromRgb(50, 57, 74));
-    private static readonly SolidColorBrush RedBrush = new(Color.FromRgb(229, 37, 63));
+    private static readonly SolidColorBrush AccentOrangeBrush = new(Color.FromRgb(255, 107, 26));
     private static readonly SolidColorBrush MutedBrush = new(Color.FromRgb(142, 152, 173));
-    private static readonly SolidColorBrush WhiteTextBrush = new(Color.FromRgb(241, 244, 249));
+    private static readonly SolidColorBrush WhiteTextBrush = new(Color.FromRgb(242, 245, 250));
     private static readonly SolidColorBrush TabActiveBg = new(Color.FromRgb(27, 31, 41));
 
     public MainWindow()
     {
         InitializeComponent();
+        SourceInitialized += (_, _) => WindowThemeHelper.ApplyDarkDwm(this, setCaptionColor: false);
+        StateChanged += MainWindow_StateChanged;
+
         _settings = ProfileStore.Load();
         _editingProfile = _settings.Profiles[_settings.ActiveProfileIndex].Clone();
         ChkSaveFlash.IsChecked = _settings.SaveToFlash;
@@ -36,6 +40,29 @@ public partial class MainWindow : Window
         RefreshDeviceStatus();
         SyncUiFromProfile();
     }
+
+    private void MainWindow_StateChanged(object? sender, EventArgs e)
+    {
+        if (WindowState == WindowState.Maximized)
+        {
+            RootGrid.Margin = new Thickness(7);
+            BtnMaximize.Content = "\uE923"; // Restore glyph
+            BtnMaximize.ToolTip = "Restore";
+        }
+        else
+        {
+            RootGrid.Margin = new Thickness(0);
+            BtnMaximize.Content = "\uE922"; // Maximize glyph
+            BtnMaximize.ToolTip = "Maximize";
+        }
+    }
+
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Maximize_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void RefreshDeviceStatus()
     {
@@ -65,7 +92,7 @@ public partial class MainWindow : Window
             bool active = i == _settings.ActiveProfileIndex;
             tabs[i].Background = active ? TabActiveBg : Brushes.Transparent;
             tabs[i].Foreground = active ? WhiteTextBrush : MutedBrush;
-            tabs[i].BorderBrush = active ? RedBrush : Brushes.Transparent;
+            tabs[i].BorderBrush = active ? AccentOrangeBrush : Brushes.Transparent;
         }
 
         // Effect Cards
@@ -92,9 +119,9 @@ public partial class MainWindow : Window
 
         // Rainbow vs Custom Colors indicators
         ChkRainbowDot.Visibility = _editingProfile.UseRainbow ? Visibility.Visible : Visibility.Collapsed;
-        ChkRainbow.BorderBrush = _editingProfile.UseRainbow ? RedBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
+        ChkRainbow.BorderBrush = _editingProfile.UseRainbow ? AccentOrangeBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
         ChkCustomColorsDot.Visibility = !_editingProfile.UseRainbow ? Visibility.Visible : Visibility.Collapsed;
-        ChkCustomColors.BorderBrush = !_editingProfile.UseRainbow ? RedBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
+        ChkCustomColors.BorderBrush = !_editingProfile.UseRainbow ? AccentOrangeBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
 
         // Color Swatches
         Ellipse[] animSwatches = [SwatchEllipse0, SwatchEllipse1, SwatchEllipse2, SwatchEllipse3];
@@ -119,18 +146,16 @@ public partial class MainWindow : Window
 
         // Direction buttons
         bool dirLeft = _editingProfile.Direction == WaveDirection.Left;
-        BtnDirLeft.BorderBrush = dirLeft ? RedBrush : new SolidColorBrush(Color.FromRgb(59, 67, 87));
-        ((TextBlock)BtnDirLeft.Content).Foreground = dirLeft ? RedBrush : MutedBrush;
-        BtnDirRight.BorderBrush = !dirLeft ? RedBrush : new SolidColorBrush(Color.FromRgb(59, 67, 87));
-        ((TextBlock)BtnDirRight.Content).Foreground = !dirLeft ? RedBrush : MutedBrush;
+        BtnDirLeft.BorderBrush = dirLeft ? AccentOrangeBrush : new SolidColorBrush(Color.FromRgb(59, 67, 87));
+        ((TextBlock)BtnDirLeft.Content).Foreground = dirLeft ? AccentOrangeBrush : MutedBrush;
+        BtnDirRight.BorderBrush = !dirLeft ? AccentOrangeBrush : new SolidColorBrush(Color.FromRgb(59, 67, 87));
+        ((TextBlock)BtnDirRight.Content).Foreground = !dirLeft ? AccentOrangeBrush : MutedBrush;
 
         // Brightness
         BrightnessSlider.Value = _editingProfile.Brightness;
         BrightnessValueText.Text = $"{_editingProfile.Brightness}%";
 
-        // Update 4-zone preview bar
         UpdateKeyboardPreview();
-
         _updatingUi = false;
     }
 
@@ -158,7 +183,7 @@ public partial class MainWindow : Window
         {
             RgbColor[] rb =
             [
-                new RgbColor(255, 30, 60).Scale(bright),
+                new RgbColor(255, 65, 25).Scale(bright),
                 new RgbColor(255, 175, 0).Scale(bright),
                 new RgbColor(0, 230, 140).Scale(bright),
                 new RgbColor(60, 130, 255).Scale(bright)
@@ -180,14 +205,14 @@ public partial class MainWindow : Window
         btn.BorderBrush = active ? ActiveBorderBrush : InactiveBorderBrush;
         btn.Foreground = active ? WhiteTextBrush : MutedBrush;
         btn.Background = active
-            ? new SolidColorBrush(Color.FromRgb(36, 41, 56))
+            ? new SolidColorBrush(Color.FromRgb(38, 34, 42))
             : new SolidColorBrush(Color.FromRgb(32, 37, 49));
     }
 
     private static void SetSpeedState(Border box, Rectangle dot, TextBlock lbl, bool active)
     {
         dot.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-        box.BorderBrush = active ? RedBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
+        box.BorderBrush = active ? AccentOrangeBrush : new SolidColorBrush(Color.FromRgb(76, 86, 106));
         lbl.Foreground = active ? WhiteTextBrush : MutedBrush;
     }
 

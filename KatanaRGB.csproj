@@ -8,10 +8,16 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>KatanaRGB</AssemblyName>
     <RootNamespace>KatanaRGB</RootNamespace>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Authors>dev-fatih</Authors>
     <Description>Ultra-lightweight, zero-background-service RGB keyboard controller for MSI Katana &amp; MS-1565 laptops (VID 1462 / PID 1601).</Description>
     <RepositoryUrl>https://github.com/dev-fatih/Katana-RGB</RepositoryUrl>
+    <ApplicationIcon>Assets\katana-logo.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\katana-logo.png" />
+    <Resource Include="Assets\katana-logo.ico" />
+  </ItemGroup>
 
 </Project>

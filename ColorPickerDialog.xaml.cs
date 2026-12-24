@@ -20,6 +20,7 @@ public partial class ColorPickerDialog : Window
     public ColorPickerDialog(string initialHex, string title = "Pick Color")
     {
         InitializeComponent();
+        SourceInitialized += (_, _) => WindowThemeHelper.ApplyDarkDwm(this, setCaptionColor: true);
         Title = title;
         SelectedHex = initialHex;
 

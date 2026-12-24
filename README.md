@@ -1,6 +1,6 @@
 # Katana RGB
 
-[![Release](https://img.shields.io/github/v/release/dev-fatih/Katana-RGB?style=flat-square&color=E5253F)](https://github.com/dev-fatih/Katana-RGB/releases)
+[![Release](https://img.shields.io/github/v/release/dev-fatih/Katana-RGB?style=flat-square&color=FF6B1A)](https://github.com/dev-fatih/Katana-RGB/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6?style=flat-square)](#compatibility)
 [![Background RAM](https://img.shields.io/badge/Background%20Usage-0%20MB%20RAM%20%7C%200%25%20CPU-22C55E?style=flat-square)](#why-i-built-this)
@@ -19,8 +19,8 @@ Grab the latest prebuilt binary from the [**Releases**](https://github.com/dev-f
 
 | Package | Size | Requirement | Best For |
 |---|---|---|---|
-| [**`KatanaRGB-win-x64-standalone.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64-standalone.zip) *(Recommended)* | ~56 MB | None (single `.exe`) | Most users — unzip and run immediately, no .NET install needed |
-| [**`KatanaRGB-win-x64.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64.zip) *(Lightweight)* | ~102 KB | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | Users who already have .NET 10 installed |
+| [**`KatanaRGB-win-x64-standalone.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64-standalone.zip) *(Recommended)* | ~57 MB | None (single `.exe`) | Most users — unzip and run immediately, no .NET install needed |
+| [**`KatanaRGB-win-x64.zip`**](https://github.com/dev-fatih/Katana-RGB/releases/latest/download/KatanaRGB-win-x64.zip) *(Lightweight)* | ~620 KB | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) | Users who already have .NET 10 installed |
 
 > **Windows SmartScreen Note:** Because this is an unsigned open-source binary, Windows SmartScreen may show *"Windows protected your PC"* on first run. Click **More info → Run anyway**, verify the **SHA256 checksum** listed on the Release page, or build directly from source below.
 

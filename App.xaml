@@ -3,14 +3,15 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
+        <SolidColorBrush x:Key="BgTitleBar" Color="#11141B"/>
         <SolidColorBrush x:Key="BgDeep" Color="#15181F"/>
-        <SolidColorBrush x:Key="BgPanel" Color="#1D212B"/>
-        <SolidColorBrush x:Key="BgCard" Color="#242936"/>
-        <SolidColorBrush x:Key="BgCardHover" Color="#2C3344"/>
-        <SolidColorBrush x:Key="BorderSubtle" Color="#343B4D"/>
-        <SolidColorBrush x:Key="AccentRed" Color="#E5253F"/>
-        <SolidColorBrush x:Key="AccentRedHover" Color="#FF334E"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#F1F4F9"/>
+        <SolidColorBrush x:Key="BgPanel" Color="#1B1F29"/>
+        <SolidColorBrush x:Key="BgCard" Color="#232836"/>
+        <SolidColorBrush x:Key="BgCardHover" Color="#2B3143"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#32394A"/>
+        <SolidColorBrush x:Key="AccentOrange" Color="#FF6B1A"/>
+        <SolidColorBrush x:Key="AccentAmber" Color="#FF9E2C"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F2F5FA"/>
         <SolidColorBrush x:Key="TextMuted" Color="#8E98AD"/>
     </Application.Resources>
 </Application>

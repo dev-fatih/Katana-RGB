@@ -2,11 +2,12 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Pick Color"
+        Icon="pack://application:,,,/Assets/katana-logo.ico"
         Width="370" Height="420"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize"
-        Background="#1A1E27"
-        Foreground="#F1F4F9">
+        Background="#15181F"
+        Foreground="#F2F5FA">
     <Grid Margin="18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -78,7 +79,7 @@
             <Button Content="Cancel" Width="86" Height="34" Margin="0,0,10,0" Click="Cancel_Click"
                     Background="#242936" Foreground="#D4DAE6" BorderBrush="#3B4357" Cursor="Hand"/>
             <Button Content="Select" Width="86" Height="34" Click="Ok_Click"
-                    Background="#E5253F" Foreground="White" BorderBrush="#E5253F" FontWeight="SemiBold" Cursor="Hand"/>
+                    Background="#FF6B1A" Foreground="White" BorderBrush="#FF6B1A" FontWeight="SemiBold" Cursor="Hand"/>
         </StackPanel>
     </Grid>
 </Window>
